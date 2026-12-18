@@ -1,3 +1,4 @@
+import os
 import requests
 import google.generativeai as genai
 import time
@@ -17,7 +18,7 @@ if "conversation_history" not in st.session_state:
     st.session_state["conversation_history"] = []
 
 # API LLAMA-3 from Meta
-LLAMA_API_KEY = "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"
+LLAMA_API_KEY = os.environ.get("HF_API_TOKEN", "")
 def call_llama_api(prompt, api_key):
     LLAMA_BASE_URL = "https://api-inference.huggingface.co/models/meta-llama/Meta-Llama-3-8B-Instruct"
     headers = {"Authorization": f"Bearer {api_key}"}
