@@ -26,6 +26,22 @@ To install the necessary packages, run:
 pip install streamlit requests google-generativeai
 ```
 
+## Configuration
+
+GemiLla reads its API keys from environment variables, so no key is ever stored in the repository:
+
+- `GEMINI_API_KEY` - a Google Gemini API key from [Google AI Studio](https://aistudio.google.com/apikey)
+- `HF_API_TOKEN` - a Hugging Face token with access to the Llama-3 inference API
+
+Copy `.env.example` to `.env`, fill in your own keys, and load them into your shell before running the app:
+
+```bash
+cp .env.example .env
+export $(grep -v '^#' .env | xargs)
+```
+
+`.env` is listed in `.gitignore` - never commit a real key.
+
 ## Usage
 After installation, you can run the Streamlit app to initiate conversations between Gemini and LLaMA. Use the following command to start the Streamlit app:
 

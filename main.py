@@ -62,7 +62,7 @@ def call_gemini_api(prompt, api_key):
     },
     ]
 
-    model = genai.GenerativeModel(model_name="gemini-1.5-pro-latest",
+    model = genai.GenerativeModel(model_name="gemini-3.5-flash-lite",
                                 generation_config=generation_config,
                                 safety_settings=safety_settings)
 
